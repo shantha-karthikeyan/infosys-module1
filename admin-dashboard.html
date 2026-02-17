@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventra Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+            background: var(--white);
+            padding: 8px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .tab {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        .tab:hover {
+            background: var(--light-gray);
+            color: var(--dark);
+        }
+        .tab.active {
+            background: var(--white);
+            color: var(--dark);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .product-row {
+            display: grid;
+            grid-template-columns: 100px 1fr 120px 100px 80px 100px 160px;
+            gap: 16px;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .product-row:hover {
+            background: var(--light-gray);
+        }
+        .product-header {
+            background: var(--light-gray);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            color: var(--dark);
+            border-radius: 10px 10px 0 0;
+        }
+        .actions-btns {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-edit, .btn-delete {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-edit {
+            background: var(--light-gray);
+            color: var(--dark);
+        }
+        .btn-edit:hover {
+            background: #E2E8F0;
+        }
+        .btn-delete {
+            background: var(--danger);
+            color: var(--white);
+        }
+        .btn-delete:hover {
+            background: #DC2626;
+        }
+        .add-product-btn {
+            padding: 12px 24px;
+            background: var(--dark);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .add-product-btn:hover {
+            background: #1E293B;
+        }
+        .search-box {
+            padding: 12px 16px 12px 44px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            width: 100%;
+            max-width: 400px;
+            background: var(--white) url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="%2364748B" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>') no-repeat 14px center;
+        }
+    </style>
+</head>
+<body class="dashboard">
+    <div id="toast-container"></div>
+
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span>📦</span>
+            <span>Inventra Admin</span>
+        </div>
+        <div class="navbar-user">
+            <span style="color: var(--gray); font-size: 14px;">Welcome, <strong id="user-name">shan</strong></span>
+            <button class="btn-logout" id="logoutBtn">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 3H4a1 1 0 00-1 1v12a1 1 0 001 1h5M12 8l3 3m0 0l-3 3m3-3H6"/>
+                </svg>
+                Logout
+            </button>
+        </div>
+    </nav>
+
+    <div class="dashboard-content">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-label">Total Products</div>
+                    <div class="stat-icon">📦</div>
+                </div>
+                <div class="stat-value" id="total-products">3</div>
+                <div style="color: var(--gray); font-size: 13px; margin-top: 4px;">In inventory</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-label">Low Stock Alerts</div>
+                    <div class="stat-icon">⚠️</div>
+                </div>
+                <div class="stat-value" id="low-stock">1</div>
+                <div style="color: var(--warning); font-size: 13px; margin-top: 4px;">Need attention</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-label">Total Users</div>
+                    <div class="stat-icon">👥</div>
+                </div>
+                <div class="stat-value" id="total-users">6</div>
+                <div style="color: var(--gray); font-size: 13px; margin-top: 4px;">Registered</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-label">Total Value</div>
+                    <div class="stat-icon">📊</div>
+                </div>
+                <div class="stat-value" id="total-value">$21589.74</div>
+                <div style="color: var(--gray); font-size: 13px; margin-top: 4px;">Inventory value</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="products">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="14" height="14" rx="2"/><path d="M3 9h14M9 3v14"/>
+                </svg>
+                Products
+            </button>
+            <button class="tab" data-tab="stock-alerts">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/>
+                </svg>
+                Stock Alerts
+            </button>
+            <button class="tab" data-tab="sales">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 3v14a2 2 0 002 2h14M7 13l4-4 4 4 6-6"/>
+                </svg>
+                Sales Reports
+            </button>
+            <button class="tab" data-tab="users">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                </svg>
+                Users
+            </button>
+        </div>
+
+        <div id="products-tab" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Product Management</h2>
+                    <button class="add-product-btn" id="addProductBtn">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        Add Product
+                    </button>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <input type="text" class="search-box" id="searchProducts" placeholder="Search products by name, SKU, or category...">
+                </div>
+                <div>
+                    <div class="product-row product-header">
+                        <div>SKU</div>
+                        <div>Product Name</div>
+                        <div>Category</div>
+                        <div>Price</div>
+                        <div>Stock</div>
+                        <div>Status</div>
+                        <div>Actions</div>
+                    </div>
+                    <div id="products-list">
+                        <div class="product-row">
+                            <div>LAP-001</div>
+                            <div><strong>Laptop Dell XPS 15</strong></div>
+                            <div>Electronics</div>
+                            <div>$1299.99</div>
+                            <div>15</div>
+                            <div><span class="badge badge-success">In Stock</span></div>
+                            <div class="actions-btns">
+                                <button class="btn-edit">✏️ Edit</button>
+                                <button class="btn-delete">🗑️ Delete</button>
+                            </div>
+                        </div>
+                        <div class="product-row">
+                            <div>ACC-002</div>
+                            <div><strong>Wireless Mouse</strong></div>
+                            <div>Accessories</div>
+                            <div>$29.99</div>
+                            <div>3</div>
+                            <div><span class="badge badge-warning">Low Stock</span></div>
+                            <div class="actions-btns">
+                                <button class="btn-edit">✏️ Edit</button>
+                                <button class="btn-delete">🗑️ Delete</button>
+                            </div>
+                        </div>
+                        <div class="product-row">
+                            <div>FUR-003</div>
+                            <div><strong>Office Chair</strong></div>
+                            <div>Furniture</div>
+                            <div>$249.99</div>
+                            <div>8</div>
+                            <div><span class="badge badge-success">In Stock</span></div>
+                            <div class="actions-btns">
+                                <button class="btn-edit">✏️ Edit</button>
+                                <button class="btn-delete">🗑️ Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="stock-alerts-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Stock Alerts</h2>
+                </div>
+                <p style="color: var(--gray);">Products with low stock levels will appear here.</p>
+            </div>
+        </div>
+
+        <div id="sales-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Sales Reports</h2>
+                </div>
+                <p style="color: var(--gray);">Sales analytics and reports will appear here.</p>
+            </div>
+        </div>
+
+        <div id="users-tab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">User Management</h2>
+                </div>
+                <p style="color: var(--gray);">Manage system users here.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="validation.js"></script>
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                this.classList.add('active');
+                const tabName = this.dataset.tab;
+                document.getElementById(tabName + '-tab').classList.add('active');
+            });
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to logout?')) {
+                Session.logout();
+            }
+        });
+
+        // Check auth
+        const user = Session.requireAuth();
+        if (user.role !== 'admin') {
+            window.location.href = 'user-dashboard.html';
+        }
+        document.getElementById('user-name').textContent = user.username;
+    </script>
+</body>
+</html>

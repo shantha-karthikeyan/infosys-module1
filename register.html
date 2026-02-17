@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Inventra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <div class="container">
+        <div class="register-card">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="#2563EB" stroke-width="2"/>
+                        <path d="M3 9H21M9 3V21" stroke="#2563EB" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h1>Create Account</h1>
+                <p class="subtitle">Join Inventra to manage inventory efficiently</p>
+            </div>
+
+            <form id="registerForm" class="form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+                            <path d="M6 21v-2a4 4 0 014-4h4a4 4 0 014 4v2" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                        >
+                    </div>
+                    <span class="error-message" id="username-error"></span>
+                    <span class="success-message" id="username-success"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <input 
+                            type="email" 
+                            id="reg-email" 
+                            name="email" 
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                        >
+                    </div>
+                    <span class="error-message" id="reg-email-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 15v2M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <input 
+                            type="password" 
+                            id="reg-password" 
+                            name="password" 
+                            placeholder="Enter your password"
+                            autocomplete="new-password"
+                        >
+                    </div>
+                    <span class="error-message" id="reg-password-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <div class="input-with-icon">
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 15v2M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <input 
+                            type="password" 
+                            id="confirm-password" 
+                            name="confirmPassword" 
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                        >
+                    </div>
+                    <span class="error-message" id="confirm-password-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Role Selection</label>
+                    <div class="role-selection">
+                        <label class="role-option">
+                            <input type="radio" name="role" value="admin">
+                            <div class="role-card">
+                                <div class="role-indicator"></div>
+                                <div class="role-content">
+                                    <strong>Admin</strong>
+                                    <p>Full access to manage products and users</p>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="user" checked>
+                            <div class="role-card">
+                                <div class="role-indicator"></div>
+                                <div class="role-content">
+                                    <strong>User</strong>
+                                    <p>View products and make requests</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <span class="error-message" id="role-error"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-dark" id="registerBtn">
+                    <span class="btn-text">Register</span>
+                    <span class="btn-spinner" style="display: none;">
+                        <span class="spinner"></span>
+                    </span>
+                </button>
+
+                <div class="bottom-link">
+                    Already have an account? <a href="login.html" class="link">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="validation.js"></script>
+    <script src="register.js"></script>
+</body>
+</html>
